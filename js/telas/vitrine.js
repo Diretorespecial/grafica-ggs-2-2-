@@ -4,11 +4,8 @@ import { adicionar } from "../carrinho.js";
 import { html, montar, dinheiro, avisar } from "../ui.js";
 import { LOJA, linkWhatsApp } from "../config.js";
 
-const preco = (centavos) => {
-  if (centavos === null) return html`<span class="preco preco--consulta">Sob consulta</span>`;
-  const [reais, cents] = (centavos / 100).toFixed(2).split(".");
-  return html`<span class="preco">R$ ${Number(reais).toLocaleString("pt-BR")}<sup>${cents}</sup></span>`;
-};
+const preco = (centavos) =>
+  html`<span class="preco ${centavos === null ? "preco--consulta" : ""}">${dinheiro(centavos)}</span>`;
 
 const cartao = (p) => html`
   <a class="cartao" href="#/p/${p.slug}">
@@ -17,12 +14,12 @@ const cartao = (p) => html`
       <h3>${p.nome}</h3>
       ${p.opcoes.length > 1 && html`<small>a partir de</small>`}
       ${preco(menorPreco(p))}
-      ${p.tipo && html`<span class="selo">Documentos da VISA gerados na compra</span>`}
+      ${p.tipo && html`<span class="selo">Gera documentos da VISA</span>`}
     </div>
   </a>`;
 
 const prateleira = (titulo, produtos, link) => produtos.length > 0 && html`
-  <section class="painel">
+  <section class="prateleira">
     <div class="painel__titulo"><h2>${titulo}</h2>${link && html`<a href="${link}">Ver todos</a>`}</div>
     <div class="trilho">${produtos.map(cartao)}</div>
   </section>`;
@@ -32,27 +29,28 @@ export function telaInicio(alvo, { catalogo }) {
   const destaques = DESTAQUES.map((id) => porSlug.get(String(id))).filter(Boolean);
 
   montar(alvo, html`
-    <section class="banners" aria-label="Destaques da loja">
-      <a class="banner banner--azul" href="#/c/controlados">
-        <div><small>Receitas controladas</small><h2>Peça seu receituário e saia com a procuração e a autorização prontas</h2><span class="botao botao--claro">Ver receituários</span></div>
+    <section class="heroi">
+      <div>
+        <small>Gráfica GGS · Belo Horizonte · desde 1995</small>
+        <h1>Impressos para quem cuida da saúde.</h1>
+        <p>Peça seu receituário controlado e saia com a procuração e a autorização oficial prontas.</p>
+        <div class="botoes">
+          <a class="botao" href="#/c/controlados">Ver receituários</a>
+          <a class="botao botao--suave" href="#/c/todos">Todos os produtos</a>
+        </div>
+      </div>
+      <div class="heroi__arte" aria-hidden="true">
+        <img src="assets/tipo_b2.png" alt="">
         <img src="assets/tipo_b.png" alt="">
-      </a>
-      <a class="banner banner--amarelo" href="#/c/cartao-de-visita">
-        <div><small>Para o seu consultório e negócio</small><h2>Cartões de visita, papel timbrado e panfletos</h2><span class="botao">Ver ofertas</span></div>
-        <img src="img/produtos/117.jpg" alt="" onerror="this.remove()">
-      </a>
+      </div>
     </section>
 
     <section class="vantagens">
-      <div><b>📄 Documentos na hora</b><span>Procuração e autorização oficial geradas na compra</span></div>
-      <div><b>🚚 Enviamos para todo o Brasil</b><span>Ou retire na gráfica, em Belo Horizonte</span></div>
-      <div><b>💬 Pagamento pelo WhatsApp</b><span>Combinamos depois de conferir o seu pedido</span></div>
-      <div><b>🏥 Desde 1995</b><span>Especialistas em impressos para a área da saúde</span></div>
+      <div><b>Documentos na hora</b><span>Procuração e autorização geradas na compra</span></div>
+      <div><b>Todo o Brasil</b><span>Enviamos ou você retira na gráfica</span></div>
+      <div><b>Pagamento pelo WhatsApp</b><span>Combinado após conferirmos o pedido</span></div>
+      <div><b>Área da saúde</b><span>Especialistas desde 1995</span></div>
     </section>
-
-    <nav class="categorias painel">
-      ${MENU.map((m) => html`<a href="#/c/${m.slug}"><i aria-hidden="true">${m.icone}</i><span>${m.nome}</span></a>`)}
-    </nav>
 
     ${prateleira("Receitas controladas", daCategoria(produtos, "controlados"), "#/c/controlados")}
     ${prateleira("Destaques", destaques)}

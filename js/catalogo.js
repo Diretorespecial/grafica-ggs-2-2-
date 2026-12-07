@@ -31,15 +31,15 @@ const AMARELA = {
 };
 
 export const MENU = [
-  { slug: "controlados", nome: "Receitas controladas", icone: "℞" },
-  { slug: "receituarios", nome: "Receituários médicos", icone: "🩺" },
-  { slug: "formularios-tecnicos", nome: "Atestados e formulários", icone: "📋" },
-  { slug: "veterinaria-petshop", nome: "Veterinária e pet", icone: "🐾" },
-  { slug: "cartao-de-visita", nome: "Cartões de visita", icone: "🪪" },
-  { slug: "folhetos-panfleto-flyer", nome: "Panfletos e flyers", icone: "📰" },
-  { slug: "papel-timbrado", nome: "Papel timbrado", icone: "📄" },
-  { slug: "igreja", nome: "Igreja", icone: "⛪" },
-  { slug: "papelaria", nome: "Papelaria", icone: "✏️" },
+  { slug: "controlados", nome: "Receitas controladas" },
+  { slug: "receituarios", nome: "Receituários médicos" },
+  { slug: "formularios-tecnicos", nome: "Atestados e formulários" },
+  { slug: "veterinaria-petshop", nome: "Veterinária e pet" },
+  { slug: "cartao-de-visita", nome: "Cartões de visita" },
+  { slug: "folhetos-panfleto-flyer", nome: "Panfletos e flyers" },
+  { slug: "papel-timbrado", nome: "Papel timbrado" },
+  { slug: "igreja", nome: "Igreja" },
+  { slug: "papelaria", nome: "Papelaria" },
 ];
 
 export const DESTAQUES = [117, 74, 104, 120, 1369, 1546, 1414, 1281];
