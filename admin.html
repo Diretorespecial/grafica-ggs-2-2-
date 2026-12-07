@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Painel — Gráfica GGS</title>
+  <link rel="icon" type="image/png" href="img/favicon.png">
+  <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/loja.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="topo__linha caixa">
+      <a class="topo__logo" href="admin.html"><img src="img/logo.png" alt="Gráfica GGS"></a>
+      <strong style="flex:1">Painel da gráfica</strong>
+      <nav class="topo__acoes"><a href="./">Ver a loja</a><button class="link" id="sair" hidden>Sair</button></nav>
+    </div>
+  </header>
+  <main class="caixa" id="app"><p class="carregando">Carregando…</p></main>
+  <div id="avisos" class="toasts" aria-live="polite"></div>
+  <script type="module" src="js/admin.js"></script>
+</body>
+</html>
