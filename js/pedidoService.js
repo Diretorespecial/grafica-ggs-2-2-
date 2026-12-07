@@ -17,6 +17,7 @@ export const STATUS = {
   "EM IMPRESSAO": "Em impressão",
   "PRONTO PARA ENTREGA": "Pronto para entrega",
   "FINALIZADO": "Finalizado",
+  "CANCELADO": "Cancelado",
 };
 
 export const NOMES_ARQUIVOS = {

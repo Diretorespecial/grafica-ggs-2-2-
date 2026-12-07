@@ -115,7 +115,9 @@ async function telaDetalhe(usuario, protocolo) {
     const atual = catalogo.porSku.get(i.sku)?.opcao.preco;
     return { ...i, divergente: atual !== undefined && atual !== i.preco, atual };
   });
-  const telefone = String(pedido.cliente?.telefone ?? pedido.profissional?.telefone ?? "").replace(/\D/g, "");
+  const digitos = String(pedido.cliente?.telefone ?? pedido.profissional?.telefone ?? "").replace(/\D/g, "");
+  const telefone = digitos.length > 11 && digitos.startsWith("55") ? digitos.slice(2) : digitos;
+  const saudacao = `Olá! Aqui é da Gráfica GGS, sobre o seu pedido ${protocolo}.`;
   // Pedidos da versão anterior do site: sem lista de itens e com as
   // autorizações geradas com Cidade/Bairro trocados.
   const antigo = !pedido.itens;
@@ -131,7 +133,7 @@ async function telaDetalhe(usuario, protocolo) {
         ${i.divergente && html`<span class="status status--alerta">catálogo: ${dinheiro(i.atual)}</span>`}</p>`)}
       <p><b>Total informado: ${dinheiro(pedido.total)}</b></p>
       ${pedido.observacao && html`<div class="alerta">${pedido.observacao}</div>`}
-      ${telefone.length >= 10 && html`<p><a class="botao botao--zap" target="_blank" rel="noopener" href="https://wa.me/55${telefone}">Chamar o cliente no WhatsApp</a></p>`}
+      ${telefone.length >= 10 && html`<p><a class="botao botao--zap" target="_blank" rel="noopener" href="https://wa.me/55${telefone}?text=${encodeURIComponent(saudacao)}">Chamar o cliente no WhatsApp</a></p>`}
     </section>
 
     ${bloco("Comprador", pedido.cliente)}

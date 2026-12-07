@@ -28,7 +28,7 @@ export function telaInicio(alvo, { catalogo }) {
   const { produtos, porSlug } = catalogo;
   const destaques = DESTAQUES.map((id) => porSlug.get(String(id))).filter(Boolean);
 
-  montar(alvo, html`
+  montar(alvo, html`<div class="inicio">
     <section class="heroi">
       <div>
         <small>Gráfica GGS · Belo Horizonte · desde 1995</small>
@@ -40,8 +40,8 @@ export function telaInicio(alvo, { catalogo }) {
         </div>
       </div>
       <div class="heroi__arte" aria-hidden="true">
-        <img src="assets/tipo_b2.png" alt="">
-        <img src="assets/tipo_b.png" alt="">
+        <img loading="lazy" src="assets/tipo_b2.png" alt="">
+        <img loading="lazy" src="assets/tipo_b.png" alt="">
       </div>
     </section>
 
@@ -57,7 +57,7 @@ export function telaInicio(alvo, { catalogo }) {
     ${prateleira("Atestados e formulários", daCategoria(produtos, "formularios-tecnicos").slice(0, 12), "#/c/formularios-tecnicos")}
     ${prateleira("Veterinária e pet", daCategoria(produtos, "veterinaria-petshop").slice(0, 12), "#/c/veterinaria-petshop")}
     ${prateleira("Panfletos e flyers", daCategoria(produtos, "folhetos-panfleto-flyer").slice(0, 12), "#/c/folhetos-panfleto-flyer")}
-  `);
+  </div>`);
 }
 
 export function telaLista(alvo, { catalogo, rota, parametro }) {
@@ -138,8 +138,10 @@ export function telaProduto(alvo, { catalogo, parametro }) {
         <label class="quantidade">Quantidade
           <select id="qtd">${[1, 2, 3, 4, 5, 6, 7, 8, 9, 10].map((n) => html`<option>${n}</option>`)}</select>
         </label>
-        <button class="botao botao--largo" id="comprar">Comprar agora</button>
-        <button class="botao botao--suave botao--largo" id="adicionar">Adicionar ao carrinho</button>
+        <div class="compra__acoes">
+          <button class="botao botao--largo" id="comprar">Comprar agora</button>
+          <button class="botao botao--suave botao--largo" id="adicionar">Adicionar ao carrinho</button>
+        </div>
         ${produto.tipo && html`<div class="alerta">Este item exige procuração e autorização para a Vigilância Sanitária. Elas são geradas automaticamente na finalização da compra.</div>`}
       </div>
     </article>

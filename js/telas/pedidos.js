@@ -27,6 +27,9 @@ export async function telaPedidos(alvo) {
 }
 
 function proximosPassos(p) {
+  if (p.status === "CANCELADO") {
+    return ["Este pedido foi cancelado. Em caso de dúvida, fale com a gente pelo WhatsApp."];
+  }
   if (!p.receituarios?.length) {
     return ["Envie o pedido pelo WhatsApp para combinar arte, pagamento e entrega."];
   }

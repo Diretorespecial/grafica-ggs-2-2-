@@ -31,17 +31,26 @@ export function telaCarrinho(alvo, { catalogo }) {
               <img src="${l.produto.foto}" alt="">
               <div class="linha__nome"><a href="#/p/${l.produto.slug}">${l.produto.nome}</a><small>${l.opcao.rotulo}</small>
                 <button class="link" data-remover="${l.sku}">Excluir</button></div>
-              <input type="number" min="1" max="99" value="${l.qtd}" data-qtd="${l.sku}" aria-label="Quantidade">
+              <div class="passos">
+                <button type="button" data-passo="-1" data-sku="${l.sku}" aria-label="Diminuir quantidade">−</button>
+                <input type="number" inputmode="numeric" min="1" max="99" value="${l.qtd}" data-qtd="${l.sku}" aria-label="Quantidade">
+                <button type="button" data-passo="1" data-sku="${l.sku}" aria-label="Aumentar quantidade">+</button>
+              </div>
               <strong>${dinheiro(l.opcao.preco === null ? null : l.opcao.preco * l.qtd)}</strong>
             </div>`)}
         </section>
-        ${resumoLateral(r, html`<a class="botao botao--largo" href="#/checkout">Continuar a compra</a>`)}
+        ${resumoLateral(r, html`<a class="botao botao--largo flutuante" href="#/checkout">Continuar a compra · ${dinheiro(r.total)}</a>`)}
       </div>`);
   };
 
   alvo.addEventListener("click", (e) => {
-    const sku = e.target.dataset.remover;
-    if (sku) { remover(sku); desenhar(); }
+    const { remover: excluir, passo, sku } = e.target.dataset;
+    if (excluir) { remover(excluir); desenhar(); }
+    if (passo) {
+      const linha = resumo(catalogo).linhas.find((l) => l.sku === sku);
+      mudarQuantidade(sku, linha.qtd + Number(passo));
+      desenhar();
+    }
   });
   alvo.addEventListener("change", (e) => {
     const sku = e.target.dataset.qtd;
@@ -230,7 +239,7 @@ export function telaCheckout(alvo, { catalogo }) {
       if (["modo", "tipoPessoa"].includes(e.target.name)) desenhar();
     });
     form.addEventListener("click", (e) => {
-      if (e.target.matches("[data-voltar]")) { etapa--; desenhar(); }
+      if (e.target.matches("[data-voltar]")) { etapa--; desenhar(); window.scrollTo(0, 0); }
       if (e.target.matches("[data-copiar]")) {
         dados.consultorio = preencher(ENDERECO, dados.entrega);
         salvar();

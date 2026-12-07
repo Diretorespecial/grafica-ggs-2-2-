@@ -29,6 +29,10 @@ async function rotear() {
   const alvo = document.createElement("div");
 
   document.querySelectorAll("#menu a").forEach((a) => a.classList.toggle("ativo", a.hash === location.hash));
+  // O CSS do celular usa a rota para mostrar ou esconder menu e barra inferior.
+  document.body.dataset.rota = ROTAS[rota] && rota ? rota : "inicio";
+  const aba = { busca: "c", p: "c", pedido: "pedidos" }[rota] ?? document.body.dataset.rota;
+  document.querySelectorAll("[data-aba]").forEach((a) => a.toggleAttribute("aria-current", a.dataset.aba === aba));
   try {
     const catalogo = await carregarCatalogo();
     if (vez !== renderAtual) return;
@@ -50,9 +54,10 @@ async function rotear() {
 
 function atualizarContador() {
   const n = totalDeItens();
-  const marca = document.getElementById("contador");
-  marca.textContent = n;
-  marca.hidden = !n;
+  document.querySelectorAll("[data-contador]").forEach((marca) => {
+    marca.textContent = n;
+    marca.hidden = !n;
+  });
 }
 
 montar(document.getElementById("menu"), html`
@@ -61,13 +66,15 @@ montar(document.getElementById("menu"), html`
 
 montar(document.getElementById("rodape"), html`
   <div><strong>${LOJA.nome}</strong><p>${LOJA.endereco}</p><p>CNPJ ${LOJA.cnpj}</p></div>
-  <div><strong>Atendimento</strong><p>WhatsApp ${LOJA.whatsappExibicao}</p><p>Telefone ${LOJA.telefone}</p></div>
+  <div><strong>Atendimento</strong>
+    <p><a href="${linkWhatsApp("Olá! Vim pela loja online da GGS.")}" target="_blank" rel="noopener">WhatsApp ${LOJA.whatsappExibicao}</a></p>
+    <p><a href="tel:+55${LOJA.telefone.replace(/\D/g, "")}">Telefone ${LOJA.telefone}</a></p></div>
   <div><strong>Mais</strong>
     <p><a href="${LOJA.site}" target="_blank" rel="noopener">Site institucional</a></p>
     <p><a href="admin.html">Painel da gráfica</a></p>
     <p>Seus dados são usados somente para atender o seu pedido.</p></div>`);
 
-document.getElementById("zap").href = linkWhatsApp("Olá! Vim pela loja online da GGS.");
+document.querySelectorAll("#zap, #zap-barra").forEach((a) => { a.href = linkWhatsApp("Olá! Vim pela loja online da GGS."); });
 
 document.getElementById("busca").addEventListener("submit", (e) => {
   e.preventDefault();
