@@ -1,0 +1,210 @@
+{
+  "sobre": "Tabela de preços da gráfica (WhatsApp, 23 a 28/11/2026). Vale por cima do catalogo.json. Preços em centavos: 10000 = R$ 100,00. Opção sem preco usa o preço do catálogo.",
+  "produtos": [
+    {
+      "slug": "receituario-azul-b", "nome": "Receituário Azul B", "tipo": "tipo_b",
+      "opcoes": [
+        { "rotulo": "1 bloco", "preco": 10000 },
+        { "rotulo": "2 blocos", "preco": 12000 },
+        { "rotulo": "6 blocos", "preco": 17000, "id": 1339 },
+        { "rotulo": "10 blocos", "preco": 21000, "id": 1340 },
+        { "rotulo": "20 blocos", "preco": 27000, "id": 1341 }
+      ]
+    },
+    {
+      "slug": "receituario-azul-b2", "nome": "Receituário Azul B2", "tipo": "tipo_b2",
+      "opcoes": [
+        { "rotulo": "1 bloco", "preco": 10000 },
+        { "rotulo": "2 blocos", "preco": 12000 },
+        { "rotulo": "6 blocos", "preco": 17000, "id": 1334 },
+        { "rotulo": "10 blocos", "preco": 21000, "id": 1337 },
+        { "rotulo": "20 blocos", "preco": 27000, "id": 1338 }
+      ]
+    },
+    {
+      "slug": "receituario-retinoide", "nome": "Receituário Retinoide", "tipo": "retinoides",
+      "opcoes": [
+        { "rotulo": "1 bloco", "preco": 10000 },
+        { "rotulo": "2 blocos", "preco": 12000 },
+        { "rotulo": "6 blocos", "preco": 17000, "id": 1393 },
+        { "rotulo": "10 blocos", "preco": 21000, "id": 1396 },
+        { "rotulo": "20 blocos", "preco": 27000, "id": 1397 }
+      ]
+    },
+    {
+      "slug": "receituario-azul-b-veterinario", "nome": "Receituário Azul B Veterinário", "tipo": "tipo_b",
+      "opcoes": [
+        { "rotulo": "6 blocos", "id": 1133 },
+        { "rotulo": "10 blocos", "id": 1135 },
+        { "rotulo": "20 blocos", "id": 1136 }
+      ]
+    },
+    {
+      "slug": "receita-amarela", "nome": "Receita Amarela (A) — assessoria em BH", "tipo": "tipo_amarelo",
+      "foto": "assets/tipo_amarelo.png", "categorias": ["receituarios"],
+      "detalhes": [
+        "Blocos com 20 folhas",
+        "Exclusivo para profissionais da saúde com atuação em Belo Horizonte",
+        "A GGS cuida da solicitação e da retirada do talonário na VISA-BH",
+        "O prazo depende da análise da Vigilância Sanitária"
+      ],
+      "opcoes": [
+        { "rotulo": "1 bloco", "preco": 10000 },
+        { "rotulo": "2 blocos", "preco": 12000 },
+        { "rotulo": "3 blocos", "preco": 14000 },
+        { "rotulo": "4 blocos", "preco": 16000 },
+        { "rotulo": "5 blocos", "preco": 18000 },
+        { "rotulo": "6 blocos", "preco": 19000 }
+      ]
+    },
+    {
+      "slug": "receituario-comum-colorido", "nome": "Receituário Comum 15 x 21cm – Colorido",
+      "opcoes": [
+        { "rotulo": "10 blocos", "preco": 26000 },
+        { "rotulo": "20 blocos", "preco": 31000, "id": 1369 },
+        { "rotulo": "40 blocos", "id": 1373 }
+      ]
+    },
+    {
+      "slug": "receituario-comum-1-cor", "nome": "Receituário Comum 15 x 21cm – 1 Cor",
+      "opcoes": [
+        { "rotulo": "10 blocos", "preco": 15000 },
+        { "rotulo": "20 blocos", "preco": 21000, "id": 1348 },
+        { "rotulo": "40 blocos", "id": 1357 }
+      ]
+    },
+    {
+      "slug": "receituario-controle-especial", "nome": "Receituário Controle Especial 15 x 21cm – 2 Vias",
+      "opcoes": [
+        { "rotulo": "10 blocos", "preco": 29000, "id": 1342 },
+        { "rotulo": "20 blocos", "preco": 38000, "id": 1345 }
+      ]
+    },
+    {
+      "slug": "termo-mulheres-idade-fertil", "nome": "Termo de Consentimento – Mulheres em idade fértil – 3 Vias",
+      "opcoes": [
+        { "rotulo": "1 bloco", "preco": 11000 },
+        { "rotulo": "2 blocos", "preco": 16000 },
+        { "rotulo": "5 blocos", "preco": 24000, "id": 1545 },
+        { "rotulo": "10 blocos", "preco": 39000, "id": 1546 }
+      ]
+    },
+    {
+      "slug": "termo-homens-e-acima-de-55", "nome": "Termo de Consentimento – Homens e mulheres acima de 55 anos – 3 Vias",
+      "opcoes": [
+        { "rotulo": "1 bloco", "preco": 11000 },
+        { "rotulo": "2 blocos", "preco": 16000 },
+        { "rotulo": "5 blocos", "preco": 24000, "id": 1549 },
+        { "rotulo": "10 blocos", "preco": 39000, "id": 1548 }
+      ]
+    },
+    {
+      "slug": "termo-odontologico", "nome": "Termo de Consentimento Livre Odontológico – 3 Vias",
+      "opcoes": [
+        { "rotulo": "1 bloco", "preco": 11000 },
+        { "rotulo": "2 blocos", "preco": 16000 },
+        { "rotulo": "5 blocos", "preco": 24000, "id": 1542 },
+        { "rotulo": "10 blocos", "preco": 39000, "id": 1544 }
+      ]
+    },
+    {
+      "slug": "termo-anfepramona", "nome": "Termo de Responsabilidade Anfepramona – 3 Vias",
+      "opcoes": [
+        { "rotulo": "1 bloco", "preco": 11000 },
+        { "rotulo": "2 blocos", "preco": 16000 },
+        { "rotulo": "5 blocos", "preco": 24000, "id": 1477 },
+        { "rotulo": "10 blocos", "preco": 39000, "id": 1346 }
+      ]
+    },
+    {
+      "slug": "cartao-visita-4x1-verniz", "nome": "Cartão de Visita 4 x 1 – Verniz total na frente",
+      "ocultar": [1098],
+      "opcoes": [
+        { "rotulo": "500 unidades", "preco": 16000, "id": 1669 },
+        { "rotulo": "1000 unidades", "preco": 18000, "id": 1670 }
+      ]
+    },
+    {
+      "slug": "cartao-visita-verniz-localizado", "nome": "Cartão de Visita – Laminação fosca e verniz localizado",
+      "foto": "img/produtos/117.jpg", "categorias": ["cartao-de-visita"],
+      "detalhes": [
+        "Colorido frente e verso",
+        "Acabamento: laminação fosca e verniz localizado",
+        "Dimensões: 5 x 9cm",
+        "Material: Couchê 300 gramas"
+      ],
+      "opcoes": [
+        { "rotulo": "500 unidades", "preco": 22000 },
+        { "rotulo": "1000 unidades", "preco": 29000 }
+      ]
+    },
+    {
+      "slug": "cartao-visita-nutricionista", "nome": "Cartão de Visita Nutricionista",
+      "opcoes": [
+        { "rotulo": "1000 unidades", "preco": 18000, "id": 1434 }
+      ]
+    },
+    {
+      "slug": "papel-timbrado-colorido", "nome": "Papel Timbrado A4 – Colorido",
+      "opcoes": [
+        { "rotulo": "500 unidades", "preco": 38000 },
+        { "rotulo": "1000 unidades", "preco": 48000, "id": 1087 },
+        { "rotulo": "2000 unidades", "id": 1085 }
+      ]
+    },
+    {
+      "slug": "envelope-11x23", "nome": "Envelope 11 x 23cm – Colorido", "modelo": 1534,
+      "opcoes": [
+        { "rotulo": "250 unidades", "preco": 68000 },
+        { "rotulo": "500 unidades", "preco": 78000 },
+        { "rotulo": "1000 unidades", "preco": 98000 }
+      ]
+    },
+    {
+      "slug": "envelope-18x24", "nome": "Envelope Saco 18,5 x 24,8cm – Colorido", "modelo": 1269,
+      "opcoes": [
+        { "rotulo": "250 unidades", "preco": 76000 },
+        { "rotulo": "500 unidades", "preco": 83000 },
+        { "rotulo": "1000 unidades", "preco": 105000 }
+      ]
+    },
+    {
+      "slug": "envelope-24x34", "nome": "Envelope Saco 24 x 34cm – Colorido", "modelo": 1268,
+      "opcoes": [
+        { "rotulo": "250 unidades", "preco": 98000 },
+        { "rotulo": "500 unidades", "preco": 123000 },
+        { "rotulo": "1000 unidades", "preco": 165000 }
+      ]
+    },
+    {
+      "slug": "pasta-com-orelhas", "nome": "Pasta com orelhas 31 x 44cm",
+      "foto": "img/pasta.svg", "categorias": ["papelaria"],
+      "detalhes": [
+        "Dimensões: 31 x 44cm",
+        "Material: Papel supremo 250 gramas",
+        "Impressão colorida com laminação brilho",
+        "Acabamento com orelhas"
+      ],
+      "opcoes": [
+        { "rotulo": "250 unidades", "preco": 125000 },
+        { "rotulo": "500 unidades", "preco": 165000 },
+        { "rotulo": "1000 unidades", "preco": 195000 }
+      ]
+    },
+    {
+      "slug": "pasta-com-bolsa", "nome": "Pasta com bolsa 31 x 44cm",
+      "foto": "img/pasta.svg", "categorias": ["papelaria"],
+      "detalhes": [
+        "Dimensões: 31 x 44cm",
+        "Material: Papel supremo 250 gramas",
+        "Impressão colorida com laminação brilho",
+        "Acabamento com bolsa"
+      ],
+      "opcoes": [
+        { "rotulo": "250 unidades", "preco": 145000 },
+        { "rotulo": "500 unidades", "preco": 173000 },
+        { "rotulo": "1000 unidades", "preco": 245000 }
+      ]
+    }
+  ]
+}

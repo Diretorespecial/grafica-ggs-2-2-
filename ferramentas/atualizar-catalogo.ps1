@@ -1,4 +1,5 @@
 # Atualiza data/catalogo.json e img/produtos/ com os precos e fotos do site oficial.
+# Os precos de data/tabela.json valem por cima e nao sao alterados aqui.
 # Uso: powershell -ExecutionPolicy Bypass -File ferramentas\atualizar-catalogo.ps1
 param([string]$Repo = (Split-Path $PSScriptRoot -Parent))
 $ErrorActionPreference = "Stop"

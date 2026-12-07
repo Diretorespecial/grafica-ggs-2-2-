@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <rect width="400" height="400" fill="#f6f6f8"/>
+  <path d="M96 92h92l22 24h94v192H96z" fill="#e7e7ec"/>
+  <path d="M96 140h208v168H96z" fill="#fff" stroke="#dcdce2" stroke-width="2"/>
+  <path d="M96 244h208v64H96z" fill="#f1f1f4" stroke="#dcdce2" stroke-width="2"/>
+  <text x="200" y="204" text-anchor="middle" font-family="Arial, sans-serif" font-size="26" fill="#6e7079">Pasta</text>
+  <text x="200" y="348" text-anchor="middle" font-family="Arial, sans-serif" font-size="17" fill="#6e7079">31 x 44 cm · imagem ilustrativa</text>
+</svg>

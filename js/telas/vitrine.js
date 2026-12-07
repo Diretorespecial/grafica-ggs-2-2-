@@ -132,7 +132,7 @@ export function telaProduto(alvo, { catalogo, parametro }) {
         <div id="preco"></div>
         <p class="compra__nota">Pagamento e frete combinados pelo WhatsApp depois da conferência do pedido.</p>
         ${produto.opcoes.length > 1 && html`
-          <fieldset class="opcoes"><legend>Quantidade de blocos</legend>
+          <fieldset class="opcoes"><legend>${/bloco/.test(opcao.rotulo) ? "Quantidade de blocos" : "Tiragem"}</legend>
             ${produto.opcoes.map((o, i) => html`<label><input type="radio" name="opcao" value="${o.sku}" ${i === 0 ? "checked" : ""}><span>${o.rotulo}</span></label>`)}
           </fieldset>`}
         <label class="quantidade">Quantidade
